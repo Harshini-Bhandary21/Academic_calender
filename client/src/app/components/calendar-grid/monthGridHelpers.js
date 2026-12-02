@@ -1,6 +1,16 @@
 import { formatISO, parseISO, isInRange } from "../shared/dateUtils.js";
 import { familyKeyForCategory, BACKGROUND_FAMILIES, COLORED_GRID_FAMILIES } from "../shared/categoryFamilies.js";
 
+
+// An event the coordinator explicitly gave a color is always shown on the
+// grid -- even when it lands on holiday days (e.g. a Re-Examination inside
+// the summer break) or outside the term, and even for background
+// categories (programs/summer) that normally never fill the grid. Without
+// an explicit color, the original priority rules below still apply.
+function pinnedEventOn(date, events) {
+  return events.find((e) => e.color && isInRange(date, e.start, e.end));
+}
+
 // Works out which color family a single day falls into: the start day, a
 // holiday, inside an event, outside the term, or a plain instructional day.
 // Priority order matters -- a holiday or event always wins, even outside
@@ -14,6 +24,8 @@ export function familyFor(date, draft) {
 
   if (iso === meta.commencement) return "start";
   if (iso === meta.term_end) return "term_end";
+  const pinned = pinnedEventOn(date, events);
+  if (pinned) return familyKeyForCategory(pinned.category);
   const holiday = holidays.find((h) => h.date === iso);
   if (holiday) return holiday.family || "holiday";
 
@@ -67,6 +79,9 @@ export function resolvedColorFor(date, draft, colors) {
 
   const { meta, events, holidays } = draft;
   if (iso === meta.commencement || iso === meta.term_end) return null;
+
+  const pinned = pinnedEventOn(date, events);
+  if (pinned) return pinned.color;
 
   const holiday = holidays.find((h) => h.date === iso);
   if (holiday) {

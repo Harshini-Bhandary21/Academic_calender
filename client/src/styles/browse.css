@@ -119,30 +119,32 @@
    a row of small buttons. */
 .category-cards {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 28px;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 560px;
+  margin: 0 auto;
+  gap: 16px;
   padding: 4px;
 }
 .category-card {
   position: relative;
-  flex: 0 1 300px;
-  min-height: 230px;
+  flex: 0 0 auto;
+  min-height: 0;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 20px;
   font-family: inherit;
-  font-size: var(--text-3xl);
+  font-size: var(--text-2xl);
   font-weight: 700;
   color: var(--navy);
   background: linear-gradient(160deg, var(--surface) 0%, var(--surface-alt) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 40px 24px;
+  padding: 22px 28px;
   cursor: pointer;
-  text-align: center;
+  text-align: left;
   overflow: hidden;
   box-shadow: var(--shadow-md);
   transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.25s var(--ease),
@@ -185,6 +187,7 @@
   transition: transform 0.4s var(--ease), box-shadow 0.35s var(--ease);
 }
 .category-card-title {
+  flex: 1;
   line-height: 1.3;
 }
 .category-card-cta {
